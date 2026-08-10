@@ -1,0 +1,461 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0e14;
+  --color-panel: #12161f;
+  --color-panel2: #161b26;
+  --color-line: #1e2532;
+  --color-ink: #c9d1d9;
+  --color-muted: #8b949e;
+  --color-green: #3fb950;
+  --color-red: #f85149;
+  --color-accent: #58a6ff;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--color-bg);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--color-bg);
+  }
+
+  body {
+    color: var(--color-ink);
+    background-image: radial-gradient(circle at 90% 0%, rgb(88 166 255 / 5%), transparent 34rem), radial-gradient(circle at 0% 100%, rgb(63 185 80 / 3%), transparent 28rem);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  app-dashboard,
+  app-stat-header,
+  app-systems-table,
+  app-signal-feed,
+  app-equity-chart {
+    display: block;
+  }
+
+  .dashboard-shell {
+    @apply mx-auto max-w-[1400px];
+    padding: 28px 28px 40px;
+  }
+
+  .topbar {
+    @apply flex items-center justify-between gap-5;
+    margin-bottom: 28px;
+  }
+
+  .brand-lockup,
+  .live-indicator,
+  .section-heading {
+    @apply flex items-center;
+  }
+
+  .brand-lockup {
+    gap: 12px;
+  }
+
+  .brand-mark {
+    @apply flex h-[30px] items-end gap-[3px] rounded-[7px] border border-line bg-panel;
+    padding: 7px;
+  }
+
+  .brand-mark span {
+    @apply block w-[3px] rounded-[2px] bg-green;
+  }
+
+  .brand-mark span:nth-child(1) {
+    height: 9px;
+  }
+
+  .brand-mark span:nth-child(2) {
+    height: 16px;
+  }
+
+  .brand-mark span:nth-child(3) {
+    height: 12px;
+  }
+
+  .eyebrow,
+  .section-heading,
+  .live-indicator {
+    @apply font-mono text-[11px] font-bold leading-[1.3] tracking-[.12em] text-muted;
+  }
+
+  h1 {
+    @apply m-0 mt-[3px] text-[20px] tracking-[-.02em] text-ink;
+  }
+
+  .live-indicator {
+    @apply gap-2 text-green;
+  }
+
+  .live-dot {
+    @apply h-[7px] w-[7px] rounded-full bg-green;
+    box-shadow: 0 0 11px var(--color-green);
+  }
+
+  .live-dot.offline {
+    background: #d29922;
+    box-shadow: 0 0 11px #d29922;
+  }
+
+  .divider {
+    @apply mx-1 h-[14px] w-px bg-line;
+  }
+
+  .updated {
+    @apply text-[10px] text-muted;
+  }
+
+  .workspace-grid {
+    @apply grid;
+    grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .section-block {
+    min-width: 0;
+  }
+
+  .section-heading {
+    @apply justify-between;
+    margin-bottom: 10px;
+  }
+
+  .section-heading span {
+    @apply text-ink;
+  }
+
+  .section-heading small {
+    @apply font-mono text-[10px] tracking-[.07em] text-muted;
+  }
+
+  .chart-block {
+    margin-top: 24px;
+  }
+
+  .stats-grid {
+    @apply grid grid-cols-4 gap-3;
+  }
+
+  .stat-card,
+  .table-shell,
+  .feed-shell,
+  .chart-host {
+    @apply rounded-[10px] border border-line bg-panel shadow-[0_8px_20px_rgb(0_0_0_/_12%)];
+  }
+
+  .stat-card {
+    min-width: 0;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--color-panel2), var(--color-panel));
+  }
+
+  .stat-label {
+    @apply flex items-center gap-2 font-mono text-[10px] font-bold tracking-[.08em] text-muted;
+  }
+
+  .signal-icon {
+    @apply h-[7px] w-[7px] rounded-[2px];
+  }
+
+  .signal-icon.green {
+    @apply bg-green;
+    box-shadow: 0 0 8px rgb(63 185 80 / 65%);
+  }
+
+  .signal-icon.blue {
+    @apply bg-accent;
+  }
+
+  .signal-icon.amber {
+    background: #d29922;
+  }
+
+  .stat-value {
+    @apply mt-[13px] whitespace-nowrap text-[24px] font-semibold tracking-[-.04em] text-ink;
+  }
+
+  .stat-total,
+  .unit {
+    @apply text-[15px] tracking-normal text-muted;
+  }
+
+  .stat-note {
+    @apply mt-[7px] whitespace-nowrap font-mono text-[10px] tracking-[.03em] text-muted;
+  }
+
+  .stat-note.positive {
+    @apply text-green;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .table-shell {
+    overflow-x: auto;
+  }
+
+  .table-shell table {
+    @apply w-full min-w-[620px] border-collapse text-left;
+  }
+
+  .table-shell th {
+    @apply bg-panel2 px-[14px] py-[11px] font-mono text-[10px] font-bold tracking-[.08em] text-muted;
+  }
+
+  .table-shell td {
+    @apply whitespace-nowrap border-t border-line px-[14px] py-3 text-[13px] text-ink;
+  }
+
+  .table-shell tbody tr {
+    transition: background 150ms ease;
+  }
+
+  .table-shell tbody tr:hover {
+    background: rgb(88 166 255 / 4%);
+  }
+
+  .system-name {
+    @apply font-semibold;
+  }
+
+  .asset,
+  .timestamp,
+  .numeric {
+    @apply font-mono;
+  }
+
+  .asset,
+  .timestamp {
+    @apply text-muted;
+  }
+
+  .numeric {
+    @apply text-right;
+  }
+
+  .pnl {
+    @apply text-green;
+  }
+
+  .pnl.negative {
+    @apply text-red;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-[6px] font-mono text-[10px] font-bold tracking-[.06em] text-green;
+  }
+
+  .status-dot {
+    @apply h-[6px] w-[6px] rounded-full;
+    background: currentColor;
+    box-shadow: 0 0 7px currentColor;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .status-pill.halted {
+    @apply text-red;
+  }
+
+  .status-pill.halted .status-dot {
+    animation: none;
+  }
+
+  .feed-shell {
+    height: 363px;
+    overflow: hidden;
+  }
+
+  .feed-list {
+    height: 317px;
+    overflow-y: auto;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  .feed-row {
+    @apply grid items-center gap-[10px] border-b border-[rgb(30_37_50_/_70%)] px-[13px] py-[11px];
+    grid-template-columns: 40px minmax(0, 1fr) auto auto;
+    animation: row-in 180ms ease-out;
+  }
+
+  .side-badge {
+    @apply rounded px-[5px] py-1 text-center font-mono text-[9px] font-bold text-green;
+    background: rgb(63 185 80 / 12%);
+  }
+
+  .side-badge.sell {
+    @apply text-red;
+    background: rgb(248 81 73 / 12%);
+  }
+
+  .signal-identity,
+  .signal-values {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .signal-identity strong,
+  .signal-values strong {
+    @apply overflow-hidden text-ellipsis font-mono text-[12px] font-semibold text-ink;
+  }
+
+  .signal-identity span,
+  .signal-values span,
+  time {
+    @apply mt-[3px] font-mono text-[10px] text-muted;
+  }
+
+  .signal-values {
+    @apply text-right;
+  }
+
+  .feed-row time {
+    @apply text-muted;
+  }
+
+  .feed-footer {
+    @apply flex justify-between px-[13px] py-3 font-mono text-[9px] tracking-[.05em] text-muted;
+  }
+
+  .feed-footer i {
+    @apply mr-1 inline-block h-[5px] w-[5px] rounded-full bg-green;
+  }
+
+  .empty-state {
+    @apply grid h-full place-items-center font-mono text-[11px] tracking-[.08em] text-muted;
+  }
+
+  .empty-state span {
+    @apply h-[5px] w-[5px] rounded-full bg-accent;
+    animation: pulse 1.5s infinite;
+  }
+
+  .chart-host {
+    height: 260px;
+    overflow: hidden;
+    padding: 10px 10px 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .45;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .feed-row,
+  .empty-state span {
+    animation: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-shell {
+    padding-inline: 20px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-shell {
+    padding: 20px 14px 28px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 22px;
+  }
+
+  .updated,
+  .divider {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .stat-note {
+    font-size: 9px;
+  }
+
+  .feed-row {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+
+  .feed-row time {
+    display: none;
+  }
+}
