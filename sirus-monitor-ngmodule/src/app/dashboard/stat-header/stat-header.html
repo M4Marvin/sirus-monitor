@@ -1,0 +1,34 @@
+<section class="stats-grid" aria-label="Live system statistics">
+  <article class="stat-card">
+    <div class="stat-label">
+      <span class="signal-icon green"></span>
+      SYSTEMS ONLINE
+    </div>
+    <div class="stat-value mono font-mono">{{ store.onlineCount() }}<span class="stat-total"> / {{ store.totalSystems() }}</span></div>
+    <div class="stat-note positive">{{ store.onlineCount() === store.totalSystems() ? 'ALL SYSTEMS NOMINAL' : 'MONITORING FLEET' }}</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-label">
+      <span class="signal-icon blue"></span>
+      SIGNALS TODAY
+    </div>
+    <div class="stat-value mono font-mono">{{ store.signalsToday() | number }}</div>
+    <div class="stat-note">ACROSS ALL ACCOUNTS</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-label">
+      <span class="signal-icon amber"></span>
+      AVG LATENCY
+    </div>
+    <div class="stat-value mono font-mono">{{ store.latency() }}<span class="unit">ms</span></div>
+    <div class="stat-note positive">WITHIN SLO · &lt; 25ms</div>
+  </article>
+  <article class="stat-card equity-card">
+    <div class="stat-label">
+      <span class="signal-icon green"></span>
+      ACCOUNT EQUITY
+    </div>
+    <div class="stat-value mono font-mono">{{ store.equity() | currency:'USD':'symbol':'1.0-0' }}</div>
+    <div class="stat-note positive">▲ 1.84% TODAY</div>
+  </article>
+</section>

@@ -1,0 +1,45 @@
+<main class="dashboard-shell">
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div>
+        <p class="eyebrow">SIRUS / CONTROL ROOM</p>
+        <h1>Trading systems monitor</h1>
+      </div>
+    </div>
+    <div class="live-indicator">
+      <span class="live-dot" [class.offline]="api.connection() !== 'connected'"></span>
+      <span>{{ api.connection() === 'connected' ? 'LIVE' : 'OFFLINE' }}</span>
+      <span class="divider"></span>
+      <span class="updated">{{ api.connection() === 'connected' ? 'STREAMING TELEMETRY' : 'RECONNECTING…' }}</span>
+    </div>
+  </header>
+  <app-stat-header />
+  <section class="workspace-grid" aria-label="System activity">
+    <div class="section-block">
+      <div class="section-heading">
+        <span>SYSTEMS</span>
+        <small>10 DEPLOYED ACCOUNTS</small>
+      </div>
+      <app-systems-table />
+    </div>
+    <div class="section-block">
+      <div class="section-heading">
+        <span>SIGNAL FEED</span>
+        <small>REAL-TIME</small>
+      </div>
+      <app-signal-feed />
+    </div>
+  </section>
+  <section class="section-block chart-block">
+    <div class="section-heading">
+      <span>EQUITY</span>
+      <small>INTRADAY PERFORMANCE</small>
+    </div>
+    <app-equity-chart />
+  </section>
+</main>

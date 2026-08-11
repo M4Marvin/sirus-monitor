@@ -1,0 +1,24 @@
+<div class="table-shell">
+  <table>
+    <thead>
+      <tr>
+        <th>STATUS</th>
+        <th>SYSTEM</th>
+        <th>ASSET</th>
+        <th>LAST SIGNAL</th>
+        <th class="numeric">P&amp;L</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (sys of store.systems(); track sys.id) {
+        <tr>
+          <td><span class="status-pill" [class.halted]="sys.status === 'halted'"><span class="status-dot"></span>{{ sys.status }}</span></td>
+          <td class="system-name">{{ sys.name }}</td>
+          <td class="asset">{{ sys.asset }}</td>
+          <td class="timestamp">{{ sys.lastSignal | date:'HH:mm:ss' }}</td>
+          <td class="numeric pnl" [class.negative]="sys.pnl < 0">{{ sys.pnl | currency:'USD':'symbol':'1.0-0' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
