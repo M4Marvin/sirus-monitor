@@ -6,3 +6,4 @@ dist/
 .codegraph
 .playwright-mcp/
 *.png
+.omo/
