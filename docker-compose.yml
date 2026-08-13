@@ -1,0 +1,26 @@
+# One command: docker compose up --build
+#   API:              http://127.0.0.1:4000
+#   standalone app:   http://127.0.0.1:4250
+#   ngmodule app:     http://127.0.0.1:4251
+services:
+  api:
+    build: ./sirus-api
+    ports: ["4000:4000"]
+    environment:
+      HOST: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  dashboard-standalone:
+    build: ./sirus-monitor
+    ports: ["4250:80"]
+    restart: unless-stopped
+
+  dashboard-ngmodule:
+    build: ./sirus-monitor-ngmodule
+    ports: ["4251:80"]
+    restart: unless-stopped
