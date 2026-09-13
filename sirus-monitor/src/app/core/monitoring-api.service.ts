@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { forkJoin } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { getApiUrl } from '../../environments/environment';
 import { MonitoringStore, type SignalEvent, type Stats, type SystemAccount, type SystemStatus } from './monitoring.store';
 
 interface SystemsResponse {
@@ -23,6 +23,7 @@ export class MonitoringApiService {
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
   private eventSource: EventSource | undefined;
+  private snapshotInFlight = false;
 
   readonly connection = signal<'connecting' | 'connected' | 'disconnected'>('connecting');
 
@@ -31,9 +32,28 @@ export class MonitoringApiService {
   }
 
   connect(): void {
+    if (this.eventSource) return;
+    this.openEventSource();
+  }
+
+  retry(): void {
+    this.store.setError(false);
+    this.store.setLoading(true);
+    this.connection.set('connecting');
+    if (this.eventSource && this.eventSource.readyState !== EventSource.CLOSED) {
+      this.snapshot();
+      return;
+    }
+    this.eventSource?.close();
+    this.eventSource = undefined;
+    this.openEventSource();
+  }
+
+  private openEventSource(): void {
     this.snapshot();
-    this.eventSource = new EventSource(`${environment.apiUrl}/events`);
+    this.eventSource = new EventSource(`${getApiUrl()}/events`);
     this.eventSource.onopen = () => {
+      if (this.connection() === 'connected') return;
       this.connection.set('connected');
       this.snapshot();
     };
@@ -56,18 +76,27 @@ export class MonitoringApiService {
   }
 
   private snapshot(): void {
+    if (this.snapshotInFlight) return;
+    this.snapshotInFlight = true;
     forkJoin({
-      systems: this.http.get<SystemsResponse>(`${environment.apiUrl}/systems`),
-      stats: this.http.get<Stats>(`${environment.apiUrl}/stats`),
-      signals: this.http.get<SignalsResponse>(`${environment.apiUrl}/signals?limit=60`)
+      systems: this.http.get<SystemsResponse>(`${getApiUrl()}/systems`),
+      stats: this.http.get<Stats>(`${getApiUrl()}/stats`),
+      signals: this.http.get<SignalsResponse>(`${getApiUrl()}/signals?limit=60`)
     }).subscribe({
       next: ({ systems, stats, signals }) => {
+        this.snapshotInFlight = false;
         this.store.setSystems(systems.systems);
         this.store.setStats(stats);
         this.store.appendSignals(signals.signals);
+        this.store.setError(false);
         this.connection.set('connected');
       },
-      error: () => this.connection.set('disconnected')
+      error: () => {
+        this.snapshotInFlight = false;
+        this.store.setError(true);
+        this.store.setLoading(false);
+        this.connection.set('disconnected');
+      }
     });
   }
 }

@@ -37,6 +37,11 @@ export class MarketSimulator {
     this.clients.delete(response);
   }
 
+  closeAllClients(): void {
+    for (const client of this.clients) client.end();
+    this.clients.clear();
+  }
+
   clientCount(): number {
     return this.clients.size;
   }

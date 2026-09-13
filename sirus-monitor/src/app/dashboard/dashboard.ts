@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MonitoringApiService } from '../core/monitoring-api.service';
 import { MonitoringStore } from '../core/monitoring.store';
 import { EquityChart } from './equity-chart/equity-chart';
@@ -8,8 +9,9 @@ import { SystemsTable } from './systems-table/systems-table';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [StatHeader, SystemsTable, SignalFeed, EquityChart],
+  imports: [StatHeader, SystemsTable, SignalFeed, EquityChart, DatePipe],
   templateUrl: './dashboard.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Dashboard {
   protected readonly api = inject(MonitoringApiService);

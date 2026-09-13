@@ -1,3 +1,14 @@
+@if (store.loading()) {
+  <section class="stats-grid" aria-label="Loading system statistics">
+    @for (i of [1, 2, 3, 4]; track i) {
+      <article class="stat-card stat-skeleton" aria-hidden="true">
+        <div class="skeleton-line skeleton-line--label"></div>
+        <div class="skeleton-line skeleton-line--value"></div>
+        <div class="skeleton-line skeleton-line--note"></div>
+      </article>
+    }
+  </section>
+} @else {
 <section class="stats-grid" aria-label="Live system statistics">
   <article class="stat-card">
     <div class="stat-label">
@@ -29,6 +40,7 @@
       ACCOUNT EQUITY
     </div>
     <div class="stat-value mono font-mono">{{ store.equity() | currency:'USD':'symbol':'1.0-0' }}</div>
-    <div class="stat-note positive">▲ 1.84% TODAY</div>
+    <div class="stat-note" [class.positive]="store.equityChangePct() >= 0" [class.negative]="store.equityChangePct() < 0">@if (store.equityChangePct() >= 0) { ▲ } @else { ▼ } {{ store.equityChangePct() | number:'1.2-2' }}% TODAY</div>
   </article>
 </section>
+}

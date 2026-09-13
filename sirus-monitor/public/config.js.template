@@ -1,0 +1,1 @@
+window.__SIRUS_CONFIG__ = { apiUrl: "$SIRUS_API_URL" };

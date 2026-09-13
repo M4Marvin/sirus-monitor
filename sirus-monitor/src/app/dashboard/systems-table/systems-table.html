@@ -1,24 +1,54 @@
+@if (store.loading()) {
+  <div class="table-shell" aria-hidden="true">
+    <table>
+      <caption class="sr-only">Trading systems and P&amp;L</caption>
+      <thead>
+        <tr>
+          <th scope="col">STATUS</th>
+          <th scope="col">SYSTEM</th>
+          <th scope="col">ASSET</th>
+          <th scope="col">LAST SIGNAL</th>
+          <th scope="col" class="numeric">P&amp;L</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (i of [1, 2, 3, 4, 5]; track i) {
+          <tr class="skeleton-row">
+            <td colspan="5"><div class="skeleton-bar"></div></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
 <div class="table-shell">
   <table>
+    <caption class="sr-only">Trading systems and P&amp;L</caption>
     <thead>
       <tr>
-        <th>STATUS</th>
-        <th>SYSTEM</th>
-        <th>ASSET</th>
-        <th>LAST SIGNAL</th>
-        <th class="numeric">P&amp;L</th>
+        <th scope="col">STATUS</th>
+        <th scope="col">SYSTEM</th>
+        <th scope="col">ASSET</th>
+        <th scope="col">LAST SIGNAL</th>
+        <th scope="col" class="numeric">P&amp;L</th>
       </tr>
     </thead>
     <tbody>
+      @if (store.systems().length === 0) {
+        <tr>
+          <td colspan="5">No systems reporting yet</td>
+        </tr>
+      }
       @for (sys of store.systems(); track sys.id) {
         <tr>
           <td><span class="status-pill" [class.halted]="sys.status === 'halted'"><span class="status-dot"></span>{{ sys.status }}</span></td>
           <td class="system-name">{{ sys.name }}</td>
           <td class="asset">{{ sys.asset }}</td>
-          <td class="timestamp">{{ sys.lastSignal | date:'HH:mm:ss' }}</td>
+          <td class="timestamp"><time [attr.datetime]="sys.lastSignal | date:'yyyy-MM-ddTHH:mm:ssXXX'">{{ sys.lastSignal | date:'HH:mm:ss' }}</time></td>
           <td class="numeric pnl" [class.negative]="sys.pnl < 0">{{ sys.pnl | currency:'USD':'symbol':'1.0-0' }}</td>
         </tr>
       }
     </tbody>
   </table>
 </div>
+}

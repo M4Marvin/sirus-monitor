@@ -1,4 +1,4 @@
-<main class="dashboard-shell">
+<main id="main-content" tabindex="-1" class="dashboard-shell">
   <header class="topbar">
     <div class="brand-lockup">
       <div class="brand-mark" aria-hidden="true">
@@ -13,17 +13,27 @@
     </div>
     <div class="live-indicator">
       <span class="live-dot" [class.offline]="api.connection() !== 'connected'"></span>
-      <span>{{ api.connection() === 'connected' ? 'LIVE' : 'OFFLINE' }}</span>
+      <span role="status" aria-live="assertive" aria-atomic="true">{{ api.connection() === 'connected' ? 'LIVE' : 'OFFLINE' }}</span>
       <span class="divider"></span>
       <span class="updated">{{ api.connection() === 'connected' ? 'STREAMING TELEMETRY' : 'RECONNECTING…' }}</span>
+      @if (store.lastUpdated() > 0) {
+        <span class="divider"></span>
+        <span class="updated">LAST UPDATED <time [attr.datetime]="store.lastUpdated() | date:'yyyy-MM-ddTHH:mm:ssXXX'">{{ store.lastUpdated() | date:'HH:mm:ss' }}</time></span>
+      }
     </div>
   </header>
+  @if (store.error()) {
+    <div class="error-banner" role="alert">
+      <span>TELEMETRY OFFLINE — COULD NOT REACH API</span>
+      <button type="button" (click)="api.retry()">RETRY</button>
+    </div>
+  }
   <app-stat-header />
   <section class="workspace-grid" aria-label="System activity">
     <div class="section-block">
       <div class="section-heading">
         <span>SYSTEMS</span>
-        <small>10 DEPLOYED ACCOUNTS</small>
+        <small>{{ store.deployedAccounts() }} DEPLOYED ACCOUNTS</small>
       </div>
       <app-systems-table />
     </div>
@@ -40,6 +50,10 @@
       <span>EQUITY</span>
       <small>INTRADAY PERFORMANCE</small>
     </div>
-    <app-equity-chart />
+    @defer (on idle) {
+      <app-equity-chart />
+    } @placeholder (minimum 500ms) {
+      <div class="chart-skeleton" aria-hidden="true"></div>
+    }
   </section>
 </main>

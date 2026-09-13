@@ -1,5 +1,5 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MonitoringApiService } from '../../core/monitoring-api.service';
 import { MonitoringStore } from '../../core/monitoring.store';
 
@@ -7,12 +7,13 @@ import { MonitoringStore } from '../../core/monitoring.store';
   selector: 'app-signal-feed',
   imports: [DatePipe, DecimalPipe],
   templateUrl: './signal-feed.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignalFeed {
   readonly store = inject(MonitoringStore);
   readonly api = inject(MonitoringApiService);
 
   systemName(id: string): string {
-    return this.store.systems().find((system) => system.id === id)?.name ?? id;
+    return this.store.systemNameById().get(id) ?? id;
   }
 }

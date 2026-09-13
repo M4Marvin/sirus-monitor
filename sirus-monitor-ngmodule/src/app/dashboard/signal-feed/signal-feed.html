@@ -1,5 +1,5 @@
 <div class="feed-shell">
-  <div class="feed-list">
+  <div class="feed-list" role="log" aria-live="polite" aria-label="Live trading signal feed">
     @if (store.feed().length === 0) {
       <div class="empty-state">AWAITING SIGNAL TRAFFIC<span></span></div>
     }
@@ -14,12 +14,12 @@
           <strong>{{ sig.size | number:'1.2-2' }}</strong>
           <span>{{ sig.price | number:'1.2-2' }}</span>
         </div>
-        <time>{{ sig.ts | date:'HH:mm:ss' }}</time>
+        <time [attr.datetime]="sig.ts | date:'yyyy-MM-ddTHH:mm:ssXXX'">{{ sig.ts | date:'HH:mm:ss' }}</time>
       </article>
     }
   </div>
   <div class="feed-footer">
-    <span><i></i> STREAM {{ api.connection() === 'connected' ? 'CONNECTED' : 'OFFLINE' }}</span>
+    <span role="status" aria-live="assertive" aria-atomic="true"><i aria-hidden="true"></i> STREAM {{ api.connection() === 'connected' ? 'CONNECTED' : 'OFFLINE' }}</span>
     <span>LAST 60 EVENTS</span>
   </div>
 </div>
